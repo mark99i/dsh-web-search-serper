@@ -1,0 +1,18 @@
+# Serper web search bundle: mounts the serper search provider and pins it.
+# The `web` row override replaces the shipped `deepseek-official` search pin
+# (config is replaced wholesale, so fetchProvider is restated); to return to
+# the shipped selection, disable this bundle or edit the row.
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: serper
+    fetchProvider: http
+
+- insert:
+    - id: web-search-serper
+      name: 'dsh-web-search-serper'
+      config:
+        apiKeyEnv: SERPER_API_KEY
+        # Match the tool-web searchMaxResults of the deployment: the effective
+        # per-query ceiling is min(num, the request's maxResults).
+        num: 20

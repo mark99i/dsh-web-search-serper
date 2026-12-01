@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Pesquisa na web com Serper",
+    "description": "Pesquise na web através da API SERP do Google da Serper com sua própria chave de API: uma única requisição direta por pesquisa, sem turno adicional do modelo, com resultados do Google citáveis para a ferramenta web_search.",
+    "detail": "docs/DETAIL.md"
+  }
+}

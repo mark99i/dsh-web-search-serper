@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Serper ウェブ検索",
+    "description": "独自の API キーで Serper の Google SERP API を使ってウェブを検索します。検索ごとに直接リクエストを 1 回だけ送り、追加のモデルターンは不要です。web_search ツールに引用可能な Google の検索結果を返します。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Serper 网页搜索",
+    "description": "使用自己的 API 密钥，通过 Serper 的 Google SERP API 搜索网页：每次搜索只发送一次直接请求，不额外消耗模型对话轮次，为 web_search 工具返回可引用的 Google 结果。",
+    "detail": "docs/DETAIL.md"
+  }
+}

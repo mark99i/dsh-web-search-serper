@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Serper web search",
+    "description": "Search the web through the Serper Google SERP API with your own API key: one direct request per search, no model turn, citeable Google results for the web_search tool.",
+    "detail": "docs/DETAIL.md"
+  }
+}

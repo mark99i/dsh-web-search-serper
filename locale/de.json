@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Serper-Websuche",
+    "description": "Durchsuchen Sie das Web über die Google-SERP-API von Serper mit Ihrem eigenen API-Schlüssel: eine direkte Anfrage pro Suche, kein zusätzlicher Modellaufruf, zitierbare Google-Ergebnisse für das Tool web_search.",
+    "detail": "docs/DETAIL.md"
+  }
+}

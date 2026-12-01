@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "title": {
+    "en": "mark99i plugins",
+    "ru": "Плагины mark99i"
+  },
+  "description": {
+    "en": "Community plugins for DeepSeek Harness by mark99i.",
+    "ru": "Плагины сообщества DeepSeek Harness от mark99i."
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-web-search-serper",
+      "title": {
+        "en": "Serper web search",
+        "ru": "Поиск через Serper",
+        "zh": "Serper 网页搜索"
+      },
+      "description": {
+        "en": "A web search provider that routes the model-facing web_search tool through the Serper Google SERP API: one direct request per search with your own API key, no auxiliary model request. Registers the serper provider into the ctx.web seam, repinning search selection in place of the shipped DeepSeek providers while web_fetch stays on the shipped HTTP provider. Ships a Plugins row settings page that stores the API key in the credential store, edits endpoint, result-count, country, and language settings, and checks the remaining Serper credits through a free /account call. Google organic results become citeable sources with snippets and absolute publication dates; the answer box becomes the optional provider answer text.",
+        "ru": "Провайдер веб-поиска, направляющий модельный инструмент web_search через Google SERP API сервиса Serper: один прямой запрос на поиск с собственным API-ключом, без дополнительного запроса к модели. Регистрирует провайдера serper в стыке ctx.web, переключая выбор поиска вместо штатных провайдеров DeepSeek, при этом web_fetch остаётся на штатном HTTP-провайдере. Добавляет страницу настройки строки в Плагинах: ключ API сохраняется в хранилище учётных данных, настройки эндпоинта, числа результатов, страны и языка редактируются там же, а остаток кредитов Serper проверяется бесплатным запросом /account. Органические результаты Google становятся цитируемыми источниками со сниппетами и абсолютными датами публикации; ответный блок Google становится необязательным текстом ответа провайдера.",
+        "zh": "将模型侧 web_search 工具接入 Serper 的 Google SERP API 的网页搜索提供程序：每次搜索一个直接请求，使用自己的 API 密钥，无需辅助模型请求。向 ctx.web 接缝注册 serper 提供程序，取代内置 DeepSeek 提供程序的搜索选择，而 web_fetch 仍使用内置 HTTP 提供程序。附带插件行设置页面：API 密钥保存在凭据存储中，端点、结果数、国家与语言设置可在页面编辑，并通过免费的 /account 调用查询剩余 Serper 积分。Google 自然结果成为可引用来源，带摘要与绝对发布日期；答案框成为可选的提供程序答案文本。"
+      },
+      "icon": "https://raw.githubusercontent.com/mark99i/dsh-web-search-serper/main/icon.svg",
+      "author": "Mark Smirnov",
+      "homepage": "https://github.com/mark99i/dsh-web-search-serper",
+      "repository": {
+        "url": "https://github.com/mark99i/dsh-web-search-serper"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "serper",
+          "web-search",
+          "google-serp",
+          "plugin"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796151903,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/mark99i/dsh-web-search-serper",
+            "commit": "0000000000000000000000000000000000000000"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}
