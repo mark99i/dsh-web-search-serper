@@ -53,7 +53,8 @@
             "url": "https://github.com/mark99i/dsh-web-search-serper",
             "commit": "0000000000000000000000000000000000000000"
           },
-          "engines": {}
+          "engines": {},
+          "commit": "da2c39a20768014231b637c70afc73e8a0eedb0f"
         }
       ]
     }
