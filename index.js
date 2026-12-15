@@ -69,6 +69,13 @@ function hasSerperCredential(options) {
 //#region search.js
 /** Stable id this provider registers under in the search registry. */
 const SERPER_SEARCH_PROVIDER_ID = "serper";
+/** Display name shown by provider pickers. */
+const SERPER_PROVIDER_TITLE = "Serper";
+/** What a provider picker tells the user about Serper. */
+const SERPER_PROVIDER_DESCRIPTION = {
+	en: "Google SERP API search through Serper with your own API key: one direct request per search, one credit per query, no auxiliary model request.",
+	ru: "Поиск через Google SERP API сервиса Serper с вашим API-ключом: один прямой запрос на поиск, один кредит за запрос, без дополнительного запроса к модели."
+};
 /** Default Serper API base; `/search` is appended. */
 const SERPER_DEFAULT_BASE_URL = "https://google.serper.dev";
 /** Default result count, Serper's own default page size. */
@@ -527,6 +534,8 @@ function apply(ctx, config) {
 	}));
 	ctx.web.registerSearchProvider({
 		id: provider.id,
+		title: SERPER_PROVIDER_TITLE,
+		description: SERPER_PROVIDER_DESCRIPTION,
 		available: () => provider.available(),
 		ready: () => serperCredentialReady(ctx, keyConfig()),
 		search: (request, signal) => provider.search(request, signal)
@@ -539,4 +548,4 @@ function apply(ctx, config) {
 	}));
 }
 //#endregion
-export { Config, SERPER_DEFAULT_BASE_URL, SERPER_DEFAULT_NUM, SERPER_SEARCH_PROVIDER_ID, SerperAccountService, SerperSearchProvider, apply, fetchSerperAccount, inject, mapSerperResponse, name, resolveSerperCredential, serperCredentialReady };
+export { Config, SERPER_DEFAULT_BASE_URL, SERPER_DEFAULT_NUM, SERPER_PROVIDER_DESCRIPTION, SERPER_PROVIDER_TITLE, SERPER_SEARCH_PROVIDER_ID, SerperAccountService, SerperSearchProvider, apply, fetchSerperAccount, inject, mapSerperResponse, name, resolveSerperCredential, serperCredentialReady };

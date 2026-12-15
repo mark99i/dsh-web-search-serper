@@ -8,7 +8,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 /** Where the DSH installation keeps the @deepseek-ai packages this plugin imports. */
-const DSH_MODULES = "/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules";
+const DSH_MODULES = process.env.DSH_MODULES ?? "/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules";
 
 /**
  * Read a package's entry file from its manifest. The `import` condition wins over `default`

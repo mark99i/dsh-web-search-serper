@@ -71,17 +71,19 @@
 - Только поиск: бандл не регистрирует Serper-провайдер загрузки страниц, поэтому `web_fetch` остаётся на поставленном HTTP-провайдере.
 - `gl` и `hl` — статическая конфигурация, применяемая к каждому поиску, а не аргументы отдельного запроса.
 - Даты результатов Serper часто относительны («3 дня назад»); такие даты опускаются.
-- Поставленная карточка настроек веб-поиска управляет только провайдерами DeepSeek; этот бандл вместо неё добавляет собственную страницу настройки строки в Плагинах (см. «Страница настроек»).
+- В DSH 0.3.x поставленная страница настроек веб-поиска и загрузки перечисляет все зарегистрированные провайдеры, поэтому `serper` появляется там как выбираемый провайдер (под заголовком «Serper»); собственные поля провайдера (эндпоинт, число результатов, страна, язык) остаются на странице настройки строки этого бандла в Плагинах.
 
 ## Разработка
 
-Запустите `npm test` в каталоге проекта (`node --import=./test/loader.mjs --test test/`). Шим лоадера отображает импорты `@deepseek-ai/*` на установку DSH; обычный `node --test` не может разрешить их из этого каталога.
+Требуется DSH 0.3.x (`engines.dsh`: `^0.3.0-rc.2`; проверено на 0.3.0-rc.2). `@deepseek-ai/schemastery` 3.20.0 — объявленная зависимость, совпадающая с этой версией DSH; импорты `@deepseek-ai/dsh-*` предоставляет harness.
+
+Запустите `npm test` в каталоге проекта (`node --import=./test/loader.mjs --test test/`). Шим лоадера отображает импорты `@deepseek-ai/*` на установку DSH; обычный `node --test` не может разрешить их из этого каталога. Укажите в `DSH_MODULES` каталог `node_modules` другой установки, чтобы проверить на ней, например `DSH_MODULES=/path/to/dsh/node_modules npm test`.
 
 Резолв модулей в рантайме: профиль линкует этот пакет из workspace, поэтому harness импортирует `index.js` по его реальному пути в workspace, и Node разрешает `@deepseek-ai/*` оттуда. Каталог `node_modules/@deepseek-ai/*` проекта — символические ссылки на пакеты работающей установки DSH (`/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai`) — те же экземпляры модулей, что использует сам harness. Без них плагин не активируется с `ERR_MODULE_NOT_FOUND`. Восстановите ссылки, если они потеряны или установка переехала:
 
 ```sh
 mkdir -p node_modules/@deepseek-ai
-for p in schemastery dsh-web dsh-credentials dsh-launch-environment; do
+for p in schemastery dsh-web dsh-credentials dsh-launch-environment dsh-typert-protocol; do
   ln -sfn /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/$p node_modules/@deepseek-ai/$p
 done
 ```

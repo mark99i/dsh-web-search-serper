@@ -71,17 +71,19 @@ Disable the bundle, or edit the `web` row back to `searchProvider: deepseek-offi
 - Search only: the bundle registers no Serper fetch provider, so `web_fetch` stays on the shipped HTTP provider.
 - `gl` and `hl` are static configuration applied to every search, not per-request arguments.
 - Serper result dates are often relative ("3 days ago"); such dates are omitted.
-- The shipped Web-search settings card manages DeepSeek providers only; this bundle adds its own row configuration page under Plugins instead (see Settings page).
+- In DSH 0.3.x the shipped Web search and fetch settings page lists every registered provider, so `serper` appears there as a selectable provider (under the title "Serper"); the provider's own fields (endpoint, result count, country, language) stay on this bundle's row settings page under Plugins.
 
 ## Development
 
-Run `npm test` in the project directory (`node --import=./test/loader.mjs --test test/`). The loader shim maps `@deepseek-ai/*` imports to the DSH installation; plain `node --test` cannot resolve them from this directory.
+Requires DSH 0.3.x (`engines.dsh`: `^0.3.0-rc.2`; verified against 0.3.0-rc.2). `@deepseek-ai/schemastery` 3.20.0 is a declared dependency matching that DSH; its `@deepseek-ai/dsh-*` imports are supplied by the harness.
+
+Run `npm test` in the project directory (`node --import=./test/loader.mjs --test test/`). The loader shim maps `@deepseek-ai/*` imports to the DSH installation; plain `node --test` cannot resolve them from this directory. Set `DSH_MODULES` to another installation's `node_modules` to test against it, for example `DSH_MODULES=/path/to/dsh/node_modules npm test`.
 
 Module resolution at runtime: the profile links this package from the workspace, so the harness imports `index.js` at its real workspace path and Node resolves `@deepseek-ai/*` from there. The project's `node_modules/@deepseek-ai/*` are symlinks into the running DSH installation (`/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai`) — the same module instances the harness itself uses. Without them the plugin fails to activate with `ERR_MODULE_NOT_FOUND`. Recreate them if the links are lost or the installation moves:
 
 ```sh
 mkdir -p node_modules/@deepseek-ai
-for p in schemastery dsh-web dsh-credentials dsh-launch-environment; do
+for p in schemastery dsh-web dsh-credentials dsh-launch-environment dsh-typert-protocol; do
   ln -sfn /usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/$p node_modules/@deepseek-ai/$p
 done
 ```

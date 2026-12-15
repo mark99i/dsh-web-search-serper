@@ -2,7 +2,7 @@
 // all against fake contexts and a real resolved Config so no test touches the network.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { apply, Config, name, inject, serperCredentialReady, resolveSerperCredential, SerperSearchProvider, SERPER_SEARCH_PROVIDER_ID, SERPER_DEFAULT_BASE_URL, SERPER_DEFAULT_NUM } from "../index.js";
+import { apply, Config, name, inject, serperCredentialReady, resolveSerperCredential, SerperSearchProvider, SERPER_SEARCH_PROVIDER_ID, SERPER_DEFAULT_BASE_URL, SERPER_DEFAULT_NUM, SERPER_PROVIDER_TITLE, SERPER_PROVIDER_DESCRIPTION } from "../index.js";
 
 /**
  * Build a context exposing exactly the named services, like a minimal cordis Context.
@@ -146,6 +146,8 @@ test("apply registers the serper provider over live settings", async () => {
 	assert.equal(registered.length, 1);
 	const [provider] = registered;
 	assert.equal(provider.id, SERPER_SEARCH_PROVIDER_ID);
+	assert.equal(provider.title, SERPER_PROVIDER_TITLE);
+	assert.deepEqual(provider.description, SERPER_PROVIDER_DESCRIPTION);
 	assert.equal(typeof provider.available, "function");
 	assert.equal(typeof provider.ready, "function");
 	assert.equal(typeof provider.search, "function");

@@ -77,9 +77,15 @@ the resolved endpoint and the `baseURL` settings field that built it.
 
 ## Development
 
+Requires DSH 0.3.x (`engines.dsh`: `^0.3.0-rc.2`; verified against
+0.3.0-rc.2). `@deepseek-ai/schemastery` 3.20.0 is a declared dependency
+matching that DSH; its `@deepseek-ai/dsh-*` imports are supplied by the
+harness.
+
 Run `npm test` in the project directory
 (`node --import=./test/loader.mjs --test test/`). The loader shim maps
-`@deepseek-ai/*` imports to the DSH installation. The project's
+`@deepseek-ai/*` imports to the DSH installation; set `DSH_MODULES` to
+another installation's `node_modules` to test against it. The project's
 `node_modules/@deepseek-ai/*` are symlinks into the running DSH
 installation — the same module instances the harness itself uses; without
 them the plugin fails to activate with `ERR_MODULE_NOT_FOUND`.
