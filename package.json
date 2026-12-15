@@ -1,14 +1,14 @@
 {
   "name": "dsh-web-search-serper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Serper (Google SERP API) web search provider for the DeepSeek Harness web capability seam (ctx.web), with a Plugins settings page that stores the API key and checks the credit balance",
   "license": "MIT",
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "3.20.0"
+    "@deepseek-ai/schemastery": "*"
   },
   "repository": {
     "type": "git",

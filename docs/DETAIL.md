@@ -77,10 +77,10 @@ the resolved endpoint and the `baseURL` settings field that built it.
 
 ## Development
 
-Requires DSH 0.3.x (`engines.dsh`: `^0.3.0-rc.2`; verified against
-0.3.0-rc.2). `@deepseek-ai/schemastery` 3.20.0 is a declared dependency
-matching that DSH; its `@deepseek-ai/dsh-*` imports are supplied by the
-harness.
+Tested with DSH 0.2.2-rc.5 and 0.3.0-rc.2. The manifest places no
+constraint on the DSH version (`engines.dsh` is `*`), and
+`@deepseek-ai/schemastery` is declared without a pinned version; imports
+under `@deepseek-ai/dsh-*` are supplied by the harness.
 
 Run `npm test` in the project directory
 (`node --import=./test/loader.mjs --test test/`). The loader shim maps

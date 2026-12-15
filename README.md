@@ -71,11 +71,11 @@ Disable the bundle, or edit the `web` row back to `searchProvider: deepseek-offi
 - Search only: the bundle registers no Serper fetch provider, so `web_fetch` stays on the shipped HTTP provider.
 - `gl` and `hl` are static configuration applied to every search, not per-request arguments.
 - Serper result dates are often relative ("3 days ago"); such dates are omitted.
-- In DSH 0.3.x the shipped Web search and fetch settings page lists every registered provider, so `serper` appears there as a selectable provider (under the title "Serper"); the provider's own fields (endpoint, result count, country, language) stay on this bundle's row settings page under Plugins.
+- The shipped Web search and fetch settings page lists every registered provider, so `serper` appears there as a selectable provider (under the title "Serper"); the provider's own fields (endpoint, result count, country, language) stay on this bundle's row settings page under Plugins.
 
 ## Development
 
-Requires DSH 0.3.x (`engines.dsh`: `^0.3.0-rc.2`; verified against 0.3.0-rc.2). `@deepseek-ai/schemastery` 3.20.0 is a declared dependency matching that DSH; its `@deepseek-ai/dsh-*` imports are supplied by the harness.
+Tested with DSH 0.2.2-rc.5 and 0.3.0-rc.2. The manifest places no constraint on the DSH version (`engines.dsh` is `*`), and `@deepseek-ai/schemastery` is declared without a pinned version; imports under `@deepseek-ai/dsh-*` are supplied by the harness.
 
 Run `npm test` in the project directory (`node --import=./test/loader.mjs --test test/`). The loader shim maps `@deepseek-ai/*` imports to the DSH installation; plain `node --test` cannot resolve them from this directory. Set `DSH_MODULES` to another installation's `node_modules` to test against it, for example `DSH_MODULES=/path/to/dsh/node_modules npm test`.
 
