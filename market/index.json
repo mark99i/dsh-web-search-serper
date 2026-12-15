@@ -46,6 +46,18 @@
       },
       "versions": [
         {
+          "version": "1.1.0",
+          "publishTimestamp": 1797299863,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/mark99i/dsh-web-search-serper",
+            "commit": "67a48cbcd365c21538ab63ef4731ef6481bcb20f"
+          },
+          "engines": {
+            "dsh": "*"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishTimestamp": 1796151903,
           "source": {
